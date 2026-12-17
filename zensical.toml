@@ -1,0 +1,60 @@
+[project]
+site_name = "Tierra Prometida Wiki"
+site_description = "Guías y documentación de Tierra Prometida."
+site_url = "https://wiki.minesource.group/"
+repo_url = "https://github.com/Mine-Source/tierraprometidawiki"
+edit_uri = "edit/main/docs/"
+copyright = "Tierra Prometida"
+
+nav = [
+  { "Inicio" = "index.md" },
+  { "Primeros pasos" = [
+    "primeros-pasos/index.md",
+    "primeros-pasos/conectar.md",
+  ] },
+  { "Servidor" = "servidor/index.md" },
+  { "Sistemas de juego" = "sistemas/index.md" },
+  { "Objetos" = "objetos/index.md" },
+  { "Economía" = "economia/index.md" },
+  { "Normas" = "normas/index.md" },
+  { "Ayuda" = [
+    "ayuda/faq.md",
+    "ayuda/soporte.md",
+  ] },
+  { "Contribuir" = "contribuir.md" },
+]
+
+extra_css = [
+  "stylesheets/extra.css",
+]
+
+[project.theme]
+features = [
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.tracking",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.top",
+  "search.suggest",
+  "search.highlight",
+  "content.code.copy",
+  "content.action.edit",
+]
+
+# Inicio en modo oscuro, con selector para cambiar de apariencia.
+[[project.theme.palette]]
+scheme = "slate"
+primary = "cyan"
+accent = "teal"
+toggle.icon = "lucide/sun"
+toggle.name = "Cambiar al modo claro"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "cyan"
+toggle.icon = "lucide/moon"
+toggle.name = "Cambiar al modo oscuro"

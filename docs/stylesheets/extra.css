@@ -1,0 +1,40 @@
+/* Tierra Prometida Wiki — small, responsive visual refinements. */
+
+:root {
+  color-scheme: light;
+}
+
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --md-hue: 205;
+}
+
+.md-header,
+.md-tabs {
+  box-shadow: 0 1px 0 rgba(127, 200, 220, 0.12);
+}
+
+.md-typeset h1 {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.md-typeset h2 {
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+}
+
+.md-typeset a {
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 600px) {
+  .md-content__inner {
+    margin-inline: 0.25rem;
+  }
+}
