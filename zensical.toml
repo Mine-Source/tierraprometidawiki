@@ -1,10 +1,14 @@
 [project]
 site_name = "Tierra Prometida Wiki"
-site_description = "Guías y documentación de Tierra Prometida."
+site_description = "Guías y documentación del servidor Tierra Prometida."
 site_url = "https://wiki.tierraprometida.info/"
 repo_url = "https://github.com/Mine-Source/tierraprometidawiki"
 edit_uri = "edit/main/docs/"
 copyright = "Tierra Prometida"
+docs_dir = "docs"
+site_dir = "site"
+lang = "es"
+extra_css = ["stylesheets/extra.css"]
 
 nav = [
   { "Inicio" = "index.md" },
@@ -24,11 +28,21 @@ nav = [
   { "Contribuir" = "contribuir.md" },
 ]
 
-extra_css = [
-  "stylesheets/extra.css",
-]
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+pymdownx.details = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
 
 [project.theme]
+variant = "modern"
+language = "es"
+font = false
 features = [
   "navigation.instant",
   "navigation.instant.progress",
@@ -36,24 +50,87 @@ features = [
   "navigation.tabs",
   "navigation.tabs.sticky",
   "navigation.sections",
+  "navigation.indexes",
   "navigation.path",
   "navigation.top",
+  "navigation.footer",
+  "toc.follow",
   "search.suggest",
   "search.highlight",
   "content.code.copy",
+  "content.code.select",
+  "content.code.annotate",
+  "content.tabs.link",
+  "content.footnote.tooltips",
+  "content.tooltips",
   "content.action.edit",
+  "content.action.view",
+  "content.action.copy",
 ]
 
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
 [[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Usar tema del sistema"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "blue"
+accent = "cyan"
+toggle.icon = "lucide/moon"
+toggle.name = "Cambiar al modo oscuro"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 primary = "cyan"
 accent = "teal"
 toggle.icon = "lucide/sun"
-toggle.name = "Cambiar al modo claro"
+toggle.name = "Usar preferencia del sistema"
 
-[[project.theme.palette]]
-scheme = "default"
-primary = "indigo"
-accent = "cyan"
-toggle.icon = "lucide/moon"
-toggle.name = "Cambiar al modo oscuro"
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/Mine-Source/tierraprometidawiki"
+
+[project.plugins.social]
+cards = true
+cache = true
+
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+markdown_description = "Guías y documentación del servidor Tierra Prometida, sus sistemas de juego, objetos, economía y normas."
+
+[project.plugins.llmstxt.sections]
+"Inicio y conexión" = ["index.md", "primeros-pasos/*.md"]
+"Servidor, sistemas, objetos y economía" = ["servidor/*.md", "sistemas/*.md", "objetos/*.md", "economia/*.md"]
+"Normas, ayuda y contribuciones" = ["normas/*.md", "ayuda/*.md", "contribuir.md"]
+
+[project.plugins.rss]
+feed_title = "Tierra Prometida Wiki"
+length = 20
+abstract_chars_count = 240
+
+[project.plugins.glightbox]
+auto = true
+auto_themed = true
+auto_caption = true
+
+[project.plugins.minify]
+minify_html = true
+minify_inline_js = true
+minify_inline_css = true
+
+[project.plugins.optimize]
+optimize_png = true
+optimize_png_speed = 5
+optimize_png_strip = true
+optimize_jpg = true
+optimize_jpg_quality = 80
+optimize_jpg_progressive = true
+
+[project.plugins.offline]
+enabled = true
