@@ -38,26 +38,27 @@ El resultado se genera en `site/`.
 
 ## Publicación
 
-El workflow `.github/workflows/docs.yml` compila y publica la documentación en GitHub Pages cada vez que se actualiza `main`.
+El workflow `.github/workflows/docs.yml` compila y publica la documentación en GitHub Pages al actualizar el contenido de `docs/` o `zensical.toml`. También se puede ejecutar manualmente desde **Actions → Deploy documentation → Run workflow**.
 
-El workflow intenta habilitar GitHub Pages automáticamente. Si la política de la organización o del repositorio lo impide, abre **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions**.
+Antes de la primera publicación, abre **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions**.
 
 ## Dominio personalizado
 
 El dominio oficial de esta wiki es `wiki.tierraprometida.info`.
 
-En Cloudflare, en la zona DNS de `tierraprometida.info`, crea:
+1. En **Settings → Pages → Custom domain**, introduce `wiki.tierraprometida.info` y guarda.
+2. En Cloudflare, en la zona DNS de `tierraprometida.info`, crea este registro:
 
-| Campo | Valor |
-| --- | --- |
-| Type | CNAME |
-| Name | `wiki` |
-| Target | `mine-source.github.io` |
-| Proxy status | DNS only (nube gris) |
+   | Campo | Valor |
+   | --- | --- |
+   | Type | CNAME |
+   | Name | `wiki` |
+   | Target | `mine-source.github.io` |
+   | Proxy status | DNS only (nube gris) |
 
-Después, en **Settings → Pages → Custom domain**, introduce `wiki.tierraprometida.info` y guarda. Espera a que GitHub valide el DNS y activa **Enforce HTTPS** cuando aparezca disponible.
+3. Espera a que GitHub valide el DNS y activa **Enforce HTTPS** cuando esté disponible.
 
-El workflow incluye el archivo `CNAME` en cada publicación para conservar el dominio personalizado. No configures registros para `minesource.group`: esta wiki usa exclusivamente `wiki.tierraprometida.info`.
+**Importante:** esta wiki se publica con un workflow de GitHub Actions. En este método GitHub ignora los archivos `CNAME`; el dominio personalizado se registra en **Settings → Pages**. No configures registros para `minesource.group`: esta wiki usa exclusivamente `wiki.tierraprometida.info`.
 
 ## Estructura
 
