@@ -2,6 +2,8 @@
 
 Documentación del servidor **Tierra Prometida**, construida con [Zensical](https://zensical.org/) y publicada mediante GitHub Pages.
 
+Sitio previsto: **https://wiki.tierraprometida.info/**
+
 ## Desarrollo local
 
 Requisitos: Python 3.10 o posterior y pip.
@@ -38,18 +40,24 @@ El resultado se genera en `site/`.
 
 El workflow `.github/workflows/docs.yml` compila y publica la documentación en GitHub Pages cada vez que se actualiza `main`.
 
-En el repositorio, configura **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+El workflow intenta habilitar GitHub Pages automáticamente. Si la política de la organización o del repositorio lo impide, abre **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions**.
 
 ## Dominio personalizado
 
-El dominio previsto es `wiki.minesource.group`. Para activarlo:
+El dominio oficial de esta wiki es `wiki.tierraprometida.info`.
 
-1. En **Settings → Pages**, introduce `wiki.minesource.group` en **Custom domain** y guarda.
-2. En Cloudflare, crea un registro **CNAME**: nombre `wiki`, destino `mine-source.github.io`.
-3. Deja el registro como **DNS only** mientras GitHub valida el dominio.
-4. Cuando GitHub lo permita, activa **Enforce HTTPS**.
+En Cloudflare, en la zona DNS de `tierraprometida.info`, crea:
 
-El dominio requiere que el DNS y la opción Custom domain se configuren desde sus respectivos paneles. El workflow de GitHub Actions no puede realizar esos cambios por sí solo.
+| Campo | Valor |
+| --- | --- |
+| Type | CNAME |
+| Name | `wiki` |
+| Target | `mine-source.github.io` |
+| Proxy status | DNS only (nube gris) |
+
+Después, en **Settings → Pages → Custom domain**, introduce `wiki.tierraprometida.info` y guarda. Espera a que GitHub valide el DNS y activa **Enforce HTTPS** cuando aparezca disponible.
+
+El workflow incluye el archivo `CNAME` en cada publicación para conservar el dominio personalizado. No configures registros para `minesource.group`: esta wiki usa exclusivamente `wiki.tierraprometida.info`.
 
 ## Estructura
 

@@ -1,7 +1,7 @@
 [project]
 site_name = "Tierra Prometida Wiki"
 site_description = "Guías y documentación de Tierra Prometida."
-site_url = "https://wiki.minesource.group/"
+site_url = "https://wiki.tierraprometida.info/"
 repo_url = "https://github.com/Mine-Source/tierraprometidawiki"
 edit_uri = "edit/main/docs/"
 copyright = "Tierra Prometida"
@@ -44,7 +44,6 @@ features = [
   "content.action.edit",
 ]
 
-# Inicio en modo oscuro, con selector para cambiar de apariencia.
 [[project.theme.palette]]
 scheme = "slate"
 primary = "cyan"
